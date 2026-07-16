@@ -18,7 +18,7 @@ const Home = () => {
 
     // 필터링한 일기를 저장할 state 준비하기
     const [filteredData, setFilteredData] = useState([]);
-
+    
     const [pivotDate, setPivotDate] = useState(new Date());
     const headerTitle = `${pivotDate.getFullYear()}년 ${pivotDate.getMonth()+1}월`;
 

@@ -15,10 +15,20 @@ const DiaryList = ({data}) => {
         setSortType(e.target.value);
     }
     const [sortedData, setSortedData] = useState([]);
+    const [month, setMonth] = useState(7);
 
     const navigate = useNavigate();
     const onClickNew = () => {
         navigate('/new');
+    }
+    const onClickGraph = () => {
+        
+        if(month){
+            navigate(`/graph/${month}`);
+        } else{
+            alert("데이터를 아직 불러오는 중입니다. 잠시만 기다려 주세요!");
+        }
+        
     }
 
     useEffect(( )=>{
@@ -29,6 +39,13 @@ const DiaryList = ({data}) => {
         }
 
         const copyList = JSON.parse(JSON.stringify(data));  //깊은복사 
+        // 1. month 값 추출해서 버튼 누를때 onClickGraph에 url로 넘겨주기
+        if (copyList && copyList[0]) {
+            const { date } = copyList[0];
+            const month = new Date(date).getMonth() + 1;
+            setMonth(month);
+        }
+
         copyList.sort(compare);                             //정렬해서 copyList에 넣음
         setSortedData(copyList);                            //정렬결과를 sortedData에 반영
      }, [data, sortType]);
@@ -48,6 +65,10 @@ const DiaryList = ({data}) => {
                         <Button type={'positive'} 
                                 text={'새 일기 쓰기'} 
                                 onClick={onClickNew}>        
+                        </Button>
+                        <Button type={'negative'}
+                                text={'그래프 보기'}
+                                onClick={onClickGraph}>
                         </Button>
                     </div>
                 </div>

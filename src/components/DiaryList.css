@@ -23,6 +23,7 @@
 
 .DiaryList .menu_wrapper .right_col {
     flex-grow: 1;
+    display: flex;
 }
 
 .DiaryList .menu_wrapper .right_col button {

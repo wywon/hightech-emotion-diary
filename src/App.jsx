@@ -1,10 +1,12 @@
 import './App.css';
 import { getEmotionImgById } from './components/util';
 import { Route, Routes, Link } from 'react-router-dom'
+import { mockData } from './components/mockData.js';
 import Home from './components/Home';
 import Edit from './components/Edit';
 import New from './components/New';
 import Diary from './components/Diary';
+import Graph from './components/Graph';
 import React, { useReducer, useRef, useEffect, useState } from 'react';
 
 
@@ -47,19 +49,14 @@ export const DiaryDispatchContext = React.createContext();
 
 
 const App = () => {
-  const mockData = [
+  // const mockData = [
 
-    { id: 0, date: new Date().getTime()-1, content: "mock1", emotionId: 1 },
-
-    { id: 1, date: new Date().getTime()-2, content: "mock2", emotionId: 2 },
-
-    { id: 2, date: new Date().getTime()-3, content: "mock3", emotionId: 3 },
-
-    { id: 3, date: new Date().getTime()-4, content: "mock4", emotionId: 4 },
-
-    { id: 4, date: new Date().getTime()-5, content: "mock5", emotionId: 5 }
-
-  ]
+  //   { id: 0, date: new Date().getTime()-1, content: "mock1", emotionId: 1 },
+  //   { id: 1, date: new Date().getTime()-2, content: "mock2", emotionId: 2 },
+  //   { id: 2, date: new Date().getTime()-3, content: "mock3", emotionId: 3 },
+  //   { id: 3, date: new Date().getTime()-4, content: "mock4", emotionId: 4 },
+  //   { id: 4, date: new Date().getTime()-5, content: "mock5", emotionId: 5 }
+  // ]
   
 
   //초기데이터가 로딩되어있는지 여부 체크
@@ -121,6 +118,7 @@ const App = () => {
             <Route path='/new' element={<New />}></Route>
             <Route path='/diary/:id' element={<Diary />}></Route>
             <Route path='/edit/:id' element={<Edit />}></Route>
+            <Route path='/graph/:month' element={<Graph />}></Route>
           </Routes>
         </DiaryDispatchContext.Provider>
       </DiaryStateContext.Provider>

@@ -19,7 +19,7 @@ const DiaryItem = ({id, emotionId, content, date}) => {
                 <div onClick={goDetail} className={`img_section img_section_${emotionId}`}>
                     <img src={getEmotionImgById(emotionId)} alt={`emotion${emotionId}`}></img>
                 </div>
-                <div onclick={goDetail} className='info_section'>
+                <div onClick={goDetail} className='info_section'>
                     <div className='date_wrapper'>
                         {new Date(parseInt(date)).toLocaleString()}
                     </div>
